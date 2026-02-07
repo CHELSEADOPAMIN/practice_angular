@@ -1,0 +1,45 @@
+<div class="alert" *ngIf="apiDown$ | async">
+  API unavailable — showing fallback data.
+</div>
+
+<h1>Dashboard</h1>
+
+<section class="cards" *ngIf="stats$ | async as stats">
+  <div class="card">
+    <div class="label">Users</div>
+    <div class="value">{{ stats.users }}</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Orders</div>
+    <div class="value">{{ stats.orders }}</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Errors (today)</div>
+    <div class="value">{{ stats.errorsToday }}</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Recent orders</h2>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Customer</th>
+        <th>Status</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let o of (orders$ | async)">
+        <td>{{ o.id }}</td>
+        <td>{{ o.customer }}</td>
+        <td>{{ o.status }}</td>
+        <td>${{ o.total }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
